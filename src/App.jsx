@@ -9,11 +9,13 @@ export default function App() {
   return (
     <div className="app-container">
       <Header/>
+
       <main>
         <Dashboard/>
         <TaskFilters/>
         <TaskList/>
       </main>
+      
     </div>
   )
 }
