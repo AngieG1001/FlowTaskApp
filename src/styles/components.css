@@ -1,0 +1,341 @@
+/* Header Styles */
+
+header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 0.5px solid var(--outline);
+
+    .logo {
+        width: clamp(125px, 20vw, 200px);
+        height: auto;
+    }
+}
+
+/* Dashboard Styles */
+
+.dashboard-container {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    div.item {
+        flex: 1 1 150px;
+        min-width: 150px;
+        height: fit-content;
+        border: 0.5px solid var(--outline);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 16px;
+
+        p {
+            font-size: clamp(34px, 4vw, 44px);
+            line-height: 1;
+            margin: 0;
+            color: #fff;
+        }
+
+        span {
+            font-size: clamp(16px, 1.5vw, 20px);
+        }
+
+        svg {
+            width: clamp(24px, 4vw, 34px);
+            height: clamp(24px, 4vw, 34px);
+            margin-right: 8px;
+
+            &.default {
+                stroke: var(--primary-color);
+            }
+
+            &.pending {
+                stroke: var(--yellow);
+            }
+
+            &.completed {
+                stroke: var(--green);
+
+            }
+        }
+    }
+
+    div.progress-bar {
+        width: 100%;
+        height: fit-content;
+        border: 0.5px solid var(--outline);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 16px;
+
+        p,
+        span {
+            font-size: clamp(16px, 1.5vw, 20px);
+            margin: 0;
+            color: #fff;
+        }
+
+
+        div.progress {
+            width: 100%;
+            height: 10px;
+            background-color: var(--outline);
+            border-radius: 10px;
+            position: relative;
+            margin-top: 8px;
+
+            div.progress-fill {
+                width: 67%;
+                height: 100%;
+                background-color: var(--primary-color);
+                border-radius: 10px;
+                transition: width 0.3s ease-in-out;
+            }
+
+        }
+    }
+}
+
+/* Task Form Styles */
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    label {
+        font-size: 14px;
+        color: #fff;
+        font-family: "Mukta Vaani", sans-serif;
+        font-weight: 500;
+        margin-top: 8px;
+    }
+
+    input,
+    textarea {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--outline);
+        background-color: transparent;
+        color: #fff;
+        font-family: "Mukta Vaani", sans-serif;
+        font-size: 16px;
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+    }
+
+    select {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--outline);
+        background-color: transparent;
+        color: #fff;
+        font-family: "Mukta Vaani", sans-serif;
+        font-size: 16px;
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+    }
+
+    div {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Task Filters Styles */
+
+.task-filters {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px auto;
+
+    .search-container {
+        position: relative;
+        width: 50%;
+        margin-right: auto;
+
+        @media(max-width:768px) {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--outline);
+            background-color: transparent;
+            color: #fff;
+            font-family: "Mukta Vaani", sans-serif;
+            font-size: 16px;
+
+            &:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                box-shadow: 0 0 5px var(--primary-color);
+            }
+        }
+
+        button.search-button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            padding: 0;
+        }
+    }
+
+
+
+    button {
+        padding: 8px 16px;
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        height: fit-content;
+        width: auto;
+        cursor: pointer;
+        font-family: "Mukta Vaani", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        transition: transform 0.2s ease-in-out;
+        border-radius: 0px;
+
+        &.active {
+            background-color: var(--primary-color);
+            color: var(--bg);
+            border: 1px solid var(--primary-color);
+        }
+
+        &:hover {
+            background-color: var(--dark-primary-color);
+            border: 1px solid var(--dark-primary-color);
+            color: var(--bg);
+            transform: translateY(0px);
+        }
+
+
+        &:first-of-type {
+            border-radius: 8px 0 0 8px;
+        }
+
+        &:last-of-type {
+            border-radius: 0 8px 8px 0;
+        }
+    }
+}
+
+/* Task Card Styles*/
+
+.task-card {
+    display: flex;
+    align-items: start;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 20px;
+    margin-top: 16px;
+
+    .task-checkbox {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        accent-color: var(--primary-color);
+        cursor: pointer;
+        appearance: none;
+        background-color: transparent;
+        border: 2px solid #888;
+        border-radius: 5px;
+
+        &:hover {
+            border-color: var(--primary-color);
+        }
+
+        &:checked {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+        }
+
+        &:checked::before {
+            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-8' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            line-height: 0;
+        }
+    }
+
+    .state {
+        width: fit-content;
+        margin: 8px 0 0 auto;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        font-family: "Mukta Vaani", sans-serif;
+    }
+
+    .task-info {
+        margin-right: auto;
+
+        .priority {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            font-family: "Mukta Vaani", sans-serif;
+
+            &.high {
+                color: var(--red);
+            }
+
+            &.medium {
+                color: var(--yellow);
+            }
+
+            &.low {
+                color: var(--green);
+            }
+
+            &::before {
+                content: "";
+                width: 1em;
+                height: 1em;
+                background-color: currentColor;
+                clip-path: polygon(0 0, 100% 0, 78% 30%, 100% 60%, 14% 60%, 14% 100%, 0 100%);
+            }
+        }
+    }
+
+    button {
+        background-color: transparent;
+        color: white;
+
+        &.edit-button:hover,
+        &.delete-button:hover {
+            color: var(--primary-color);
+        }
+    }
+
+}

@@ -1,0 +1,148 @@
+:root {
+    --primary-color: #fb8200;
+    --dark-primary-color: #ff8000d8;
+    --bg: #1b1b1b;
+    --text: #ddd;
+    --outline: #eaeaea16;
+    --yellow: #f0c621;
+    --green: #59ff00;
+    --red: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+
+    .app-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+        border-radius: 20px;
+
+        @media (max-width: 768px) {
+            margin: 20px;
+            padding: 16px;
+        }
+    }
+}
+
+h1 {
+    font-size: 42px;
+    color: var(--text);
+    font-family: "Mukta Vaani", sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h2,
+span,
+p {
+    font-size: 16px;
+    color: var(--text);
+    font-family: "Mukta Vaani", sans-serif;
+    font-weight: 400;
+}
+
+span.eyebrown {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: "IBM Plex Sans KR", sans-serif;
+    margin-bottom: 10px;
+
+    &::before {
+        content: " ";
+        display: inline-block;
+        width: 20px;
+        height: 2px;
+        background-color: var(--primary-color);
+        margin: auto 8px auto 0;
+    }
+}
+
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    height: fit-content;
+    width: auto;
+    cursor: pointer;
+    font-family: "Mukta Vaani", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.2s ease-in-out;
+
+    &.primary {
+        background-color: var(--primary-color);
+        color: var(--bg);
+        border: 1px solid var(--primary-color);
+
+        svg {
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        &:hover {
+            background-color: var(--dark-primary-color);
+            border: 1px solid var(--dark-primary-color);
+        }
+    }
+
+    &.secondary {
+        background-color: transparent;
+        border: 1px solid var(--primary-color);
+        color: var(--primary-color);
+
+        &:hover {
+            background-color: var(--primary-color);
+            color: var(--bg);
+        }
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+
+
+/* abreviações*/
+
+.d-flex {
+    display: flex;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.max700px {
+    max-width: 700px;
+}
