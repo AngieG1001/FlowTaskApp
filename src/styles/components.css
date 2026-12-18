@@ -1,5 +1,4 @@
-/* Header Styles */
-
+/* Header */
 header {
     padding-bottom: 16px;
     margin-bottom: 20px;
@@ -11,8 +10,7 @@ header {
     }
 }
 
-/* Dashboard Styles */
-
+/* Dashboard */
 .dashboard-container {
     width: 100%;
     margin-top: 20px;
@@ -101,9 +99,7 @@ header {
     }
 }
 
-/* Task Form Styles */
-
-
+/* Task Form */
 form {
     display: flex;
     flex-direction: column;
@@ -157,8 +153,7 @@ form {
     }
 }
 
-/* Task Filters Styles */
-
+/* Task Filters */
 .task-filters {
     display: flex;
     flex-wrap: wrap;
@@ -244,8 +239,7 @@ form {
     }
 }
 
-/* Task Card Styles*/
-
+/* Task Card */
 .task-card {
     display: flex;
     align-items: start;
@@ -291,6 +285,15 @@ form {
         font-weight: 500;
         color: var(--text);
         font-family: "Mukta Vaani", sans-serif;
+        background-color: color-mix(in srgb, currentColor 15%, transparent);
+
+        &.completed {
+            color: var(--green);
+        }
+
+        &.pending {
+            color: var(--yellow);
+        }
     }
 
     .task-info {
@@ -338,4 +341,88 @@ form {
         }
     }
 
+}
+
+/* Modal */
+.modal {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--outline);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    .close-button {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        padding: 6px;
+        border-radius: 50%;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--primary-color);
+            background-color: color-mix(in srgb, currentColor 15%, transparent);
+        }
+    }
+
+    h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(5px);
+    }
+
+    &[open] {
+        animation: modalFadeIn 0.25s ease-out;
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* empty state */
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    img {
+        max-width: 60px;
+        margin-bottom: 15px;
+        margin-top: 20px;
+    }
+
+    h2 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    p {
+        margin-bottom: 20px;
+    }
 }

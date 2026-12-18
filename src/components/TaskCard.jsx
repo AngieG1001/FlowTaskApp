@@ -1,7 +1,9 @@
-export default function TaskCard({ priority = "low" }) {
+
+export default function TaskCard({ priority = "low", state = "pending" }) {
+
     return (
        <div className="task-card">
-            <input  type="checkbox" className="task-checkbox" aria-label="Mark task as completed"/>
+            <input  type="checkbox" className="task-checkbox" aria-label="Mark task as completed" defaultChecked={state === "completed"} />
             <div className="task-info">
                 <h2>Update the onboarding guide</h2>
                 <p>Add screenshots showing how to create a task and set its priority.</p>
@@ -26,7 +28,7 @@ export default function TaskCard({ priority = "low" }) {
                         </svg>
                     </button>
                 </div>
-                <div className="state">Pending</div>
+                <div className={`state ${state}`}>{state}</div>
             </div>
         </div>
     );
