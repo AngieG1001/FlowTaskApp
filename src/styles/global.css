@@ -1,11 +1,15 @@
 :root {
+    color-scheme: dark;
     --primary-color: #fb8200;
-    --dark-primary-color: #ff8000d8;
-    --bg: #1b1b1b;
-    --text: #ddd;
-    --outline: #eaeaea16;
-    --yellow: #f0c621;
-    --green: #59ff00;
+    --dark-primary-color: #ff982e;
+    --bg: #111113;
+    --surface: #1c1c1f;
+    --hover: #252529;
+    --text: #f5f5f5;
+    --muted: #aaaab4;
+    --outline: #303035;
+    --yellow: #fbbf24;
+    --green: #4ade80;
     --red: #ff6b6b;
 }
 
@@ -16,37 +20,32 @@
 }
 
 body {
-    background-color: var(--bg);
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 Inter, system-ui, sans-serif;
+}
 
-    .app-container {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 20px;
-        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-        border-radius: 20px;
+.app-container {
+    width: min(1040px, 100% - 32px);
+    margin: 0 auto 40px;
+}
 
-        @media (max-width: 768px) {
-            margin: 20px;
-            padding: 16px;
-        }
-    }
+h1, h2 {
+    line-height: 1.2;
+    letter-spacing: -0.035em;
 }
 
 h1 {
-    font-size: 42px;
-    color: var(--text);
-    font-family: "Mukta Vaani", sans-serif;
-    font-weight: 600;
-    line-height: 1.2;
+    font-size: clamp(28px, 4vw, 32px);
+    margin-bottom: 8px;
 }
 
-h2,
-span,
 p {
-    font-size: 16px;
-    color: var(--text);
-    font-family: "Mukta Vaani", sans-serif;
-    font-weight: 400;
+    color: var(--muted);
+}
+
+button, input, textarea, select {
+    font: inherit;
 }
 
 span.eyebrown {
@@ -54,7 +53,6 @@ span.eyebrown {
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
-    font-family: "IBM Plex Sans KR", sans-serif;
     margin-bottom: 10px;
 
     &::before {
@@ -80,10 +78,10 @@ button {
     height: fit-content;
     width: auto;
     cursor: pointer;
-    font-family: "Mukta Vaani", sans-serif;
-    font-size: 16px;
+    font-size: 14px;
+    min-height: 42px;
     font-weight: 600;
-    transition: transform 0.2s ease-in-out;
+    transition: background-color 150ms, color 150ms;
 
     &.primary {
         background-color: var(--primary-color);
@@ -114,9 +112,7 @@ button {
         }
     }
 
-    &:hover {
-        transform: translateY(-2px);
-    }
+
 }
 
 
